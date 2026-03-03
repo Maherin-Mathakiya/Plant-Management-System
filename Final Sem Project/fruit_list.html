@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit List</title>
+    
+    <!-- Firebase Config -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="fetchFruit.js"></script>
+    <!-- <script type="module" src="Additems.js"></script> -->
+    
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    
+    <!-- CSS Styles -->
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(to right, #e8f5e9, #a5d6a7);
+            padding: 10px;
+        }
+
+        .header {
+            width: 100%;
+            background: linear-gradient(to right, #1b5e20, #388e3c);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            font-size: 22px;
+            font-weight: bold;
+            position: fixed;
+            top: 0;
+            left: 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            letter-spacing: 1px;
+        }
+
+        .header h3 {
+            flex: 1;
+            text-align: center;
+        }
+
+        
+
+        .header button i {
+            font-size: 18px;
+        }
+
+
+        .header button {
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Space between icon and text */
+            background-color: #256427cf;
+            padding: 15px 20px;
+            border: 1px solid transparent; /* Add a transparent border initially */
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .header button:hover {
+            background-color: #1b5e20;
+            border: 1px solid rgba(4, 82, 21, 0.9); /* Now the border remains consistent */
+        }
+
+
+        .container {
+            width: 60vw;
+            max-width: 750px;
+            background: linear-gradient(to bottom, #d0f0c0, #a5d6a7);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            margin-top: 90px;
+            transition: 0.3s;
+            height: 500px;
+        }
+
+        .fruit-list-container {
+            max-height: 450px;
+            overflow-y: auto;
+            border-radius: 10px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: inset 0px 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .fruit-list-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .fruit-list-container::-webkit-scrollbar-track {
+            background: #d0f0c0;
+            border-radius: 10px;
+        }
+
+        .fruit-list-container::-webkit-scrollbar-thumb {
+            background: #4caf50;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .fruit-list-container::-webkit-scrollbar-thumb:hover {
+            background: #388e3c;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            padding: 20px;
+            border-bottom: 1px solid #66bb6a;
+            font-size: 20px;
+            color: #1b5e20;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+            font-weight: 500;
+        }
+
+        li:hover {
+            background: #66bb6a;
+            color: white;
+            transform: scale(1.03);
+            cursor: pointer;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Header -->
+    <div class="header">
+        <h3>
+            🍎 Fruits
+        </h3>
+        <button>
+            <i class="fa-solid fa-house"></i> Home
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="fruit-list-container">
+            <ul id="fruit-list"></ul>
+        </div>
+    </div>
+</body>
+</html>

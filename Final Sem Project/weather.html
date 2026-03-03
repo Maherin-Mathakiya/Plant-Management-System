@@ -1,0 +1,194 @@
+ 
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Weather App</title>
+       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
+       <style>
+           body {
+               background: linear-gradient(to bottom, #06407e, #91d6f0);
+               color: white;
+           }
+           .header {
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               padding: 10px 20px;
+               background: rgba(130, 60, 60, 0.313);
+               border-radius: 10px;
+           }
+           .weather-card {
+               
+               background: rgba(255, 255, 255, 0.2);
+               border-radius: 15px;
+               padding: 20px;
+           }
+           .forecast-card {
+               background: rgba(255, 255, 255, 0.2);
+               padding: 10px;
+               text-align: center;
+               border-radius: 10px;
+           }
+           .hourly-scroll {
+               display: flex;
+               overflow-x: auto;
+               gap: 10px;
+               padding-bottom: 10px;
+           }
+           
+       </style>
+   </head>
+   <body>
+       <div class="header">
+           <button class="btn btn-primary" onclick="window.location.href='home.html'"><i class="fa-solid fa-house pe-2"></i>Home</button>
+           <h2>Weather</h2>
+           <button class="btn btn-danger" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+       </div>
+       <div class="container mt-3">
+           <div class="text-center mt-5 p-4">
+               <div class="input-group w-50 mx-auto gap-2">
+                   <input type="text" id="cityInput" class="form-control rounded " placeholder="Enter city name">
+                   <button id="searchButton" class="btn btn-danger rounded"><i class="fa-solid fa-search"></i></button>
+                   <button id="currentLocationButton" class="btn btn-warning rounded">Use My Location</button>
+               </div>
+           </div>
+   
+           <div class="weather-card mt-4 p-4 text-center shadow-lg">
+               <h3 id="city"></h3>
+               <h1 id="temperature"></h1>
+               <p id="weather"></p>
+               <p>Wind: <span id="wind"></span> | Humidity: <span id="humidity"></span></p>
+               <p>Sunrise: <span id="sunrise"></span> | Sunset: <span id="sunset"></span></p>
+           </div>
+           <div id="loading" style="display: none; text-align: center;">Loading...</div>
+
+           <h4 id="hourlyTitle" class="mt-4" style="display: none;">Hourly Forecast</h4>
+           <div class="hourly-scroll" id="hourlyForecast"></div>
+           
+           <h4 id="weeklyTitle" class="mt-4" style="display: none;">7-Day Forecast</h4>
+           <div class="row gap-2 mb-4" id="weeklyForecast" ></div>
+       </div>
+       
+       <script>
+           const apiKey = '5b1f804caf354960ad051139252403';
+   
+        
+
+    //     function fetchWeather(query) {
+    // const url = `http://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${query}&days=7&aqi=yes&alerts=no`;
+    
+    // fetch(url)
+    //     .then(response => {
+    //         if (!response.ok) {  
+    //             throw new Error("City not found"); // If response is not OK, throw an error
+    //         }
+    //         return response.json();
+    //     })
+    //     .then(data => {
+    //         displayWeather(data);
+    //         displayForecast(data);
+            
+    //         // Show the forecast headings after successful search
+    //         document.getElementById("hourlyTitle").style.display = "block";
+    //         document.getElementById("weeklyTitle").style.display = "block";
+    //     })
+    //     .catch(error => {
+    //         alert("City not found. Please try again."); // Alert user if city is not found
+    //     });
+    //     }
+    
+
+
+function fetchWeather(query) {
+    const url = `http://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${query}&days=7&aqi=yes&alerts=no`;
+
+    document.getElementById("loading").style.display = "block";
+
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {  
+                throw new Error("City not found");
+            }
+            return response.json();
+        })
+        .then(data => {
+            displayWeather(data);
+            displayForecast(data);
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("hourlyTitle").style.display = "block";
+            document.getElementById("weeklyTitle").style.display = "block";
+        })
+        .catch(error => {
+            document.getElementById("loading").style.display = "none";
+            alert("Weather data not found. Please try again.");
+        });
+}
+
+
+
+
+// Modify search button event listener
+document.getElementById("searchButton").addEventListener("click", () => {
+    const address = document.getElementById("cityInput").value;
+    if (address) fetchWeatherFromAddress(address);
+});
+
+   
+           function displayWeather(data) {
+               document.getElementById("city").innerText = data.location.name;
+               document.getElementById("temperature").innerText = `${data.current.temp_c}°C`;
+               document.getElementById("weather").innerText = data.current.condition.text;
+               document.getElementById("wind").innerText = `${data.current.wind_kph} KMPH`;
+               document.getElementById("humidity").innerText = `${data.current.humidity}%`;
+               document.getElementById("sunrise").innerText = data.forecast.forecastday[0].astro.sunrise;
+               document.getElementById("sunset").innerText = data.forecast.forecastday[0].astro.sunset;
+           }
+   
+           function displayForecast(data) {
+               const hourlyDiv = document.getElementById("hourlyForecast");
+               hourlyDiv.innerHTML = "";
+               data.forecast.forecastday[0].hour.forEach(hour => {
+                   const div = document.createElement("div");
+                   div.className = "forecast-card";
+                   div.innerHTML = `<p>${hour.time.split(' ')[1]}</p>
+                                    <p>${hour.temp_c}°C</p>
+                                    <p>${hour.condition.text}</p>`;
+                   hourlyDiv.appendChild(div);
+               });
+   
+               const weeklyDiv = document.getElementById("weeklyForecast");
+               weeklyDiv.innerHTML = "";
+               data.forecast.forecastday.forEach(day => {
+                   const div = document.createElement("div");
+                //    div.className = "col-md-2 forecast-card";
+                div.className = "forecast-card p-2 m-1";
+                div.style.width = "170px"; // Adjust width dynamically if needed
+                div.style.height = "150px"; // Adjust height dynamically if needed
+
+                   div.innerHTML = `<p>${day.date}</p>
+                                    <p>${day.day.avgtemp_c}°C</p>
+                                    <p>${day.day.condition.text}</p>`;
+                   weeklyDiv.appendChild(div);
+               });
+           }
+   
+           document.getElementById("searchButton").addEventListener("click", () => {
+               const city = document.getElementById("cityInput").value;
+               if (city) fetchWeather(city);
+           });
+   
+           document.getElementById("currentLocationButton").addEventListener("click", () => {
+               if (navigator.geolocation) {
+                   navigator.geolocation.getCurrentPosition(
+                       position => fetchWeather(`${position.coords.latitude},${position.coords.longitude}`),
+                       error => alert("Failed to get location")
+                   );
+               }
+           });
+       </script>
+   </body>
+   </html>

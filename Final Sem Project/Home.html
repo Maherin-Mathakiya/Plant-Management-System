@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="Home.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo"> 
+            <a href="weather.html">
+                <img src="image folder/cloudy.png" alt="weather" id="plant" href="weather.html">
+            </a>       
+            <img src="image folder/user.png" alt="User" id="user" onclick="toggleMenu()">
+            <div id="user-menu" class="dropdown-menu">
+                <a href="profile.html">Profile</a>
+                <a href="index.html">Logout</a>
+            </div>
+        </div>  
+    </header>
+    <main class="main">
+        <h2>Select a Category:</h2>
+        <div class="category-container">
+            <div class="category">
+                <a href="vegetable_list.html">
+                    <img src="image folder/Vegatable.jpg" alt="Vegetables" id="vegetableBtn">
+                </a>
+                <h3>Vegetables</h3>
+            </div>
+            <div class="category">
+                <a href="fruit_list.html">
+                    <img src="image folder/Fruit.jpg" alt="Fruits" id="FruitBtn">
+                </a>
+                <h3>Fruits</h3>
+            </div>
+            <div class="category">
+                <a href="flower_list.html">
+                    <img src="image folder/Flowers.jpg" alt="Flowers" id="FlowersBtn">
+                </a>
+                <h3>Flowers</h3>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <p>&copy; 2025 Plant Info Hub. All rights reserved.</p>
+    </footer>
+
+    <!-- Fixed Camera Button -->
+    <button class="camera-btn">
+        <img src="image folder/photo-camera.png" alt="Camera">
+    </button>
+
+     <script src="Home.js"></script> 
+</body>
+</html>

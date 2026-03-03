@@ -1,0 +1,57 @@
+/* Reset styles */
+* {
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Centered container */
+#container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items:flex-start ;
+    justify-content:center;
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding-left: 10%;
+}
+.container-wrap{
+    display: flex;
+    flex-direction: column;
+    align-items: center;  
+    text-align: center;
+    gap: 20px; /* space between text and button */
+
+}
+body{
+    background: url("image folder/landing_image.jpg");
+    background-repeat: no-repeat;
+    background-position: center center; /* Center the image */
+    background-size:cover;
+    height: 100vh;
+    width: 100vw;
+}
+/* Title */
+#title {
+    font-size: 2.5rem;
+    
+}
+
+/* Login Button */
+#login-btn {
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    color: white;
+    background: #4CAF50;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: 0.3s;    
+}
+
+/* Hover effect */
+#login-btn:hover {
+    background: #45a049;
+}
