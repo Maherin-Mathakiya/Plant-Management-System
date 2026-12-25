@@ -104,8 +104,7 @@
 
 
 function fetchWeather(query) {
-    const url = `http://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${query}&days=7&aqi=yes&alerts=no`;
-
+const url = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(query)}&days=7&aqi=yes&alerts=no`;
     document.getElementById("loading").style.display = "block";
 
     fetch(url)
