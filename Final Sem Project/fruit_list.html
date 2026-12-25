@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +10,6 @@
     <script type="module" src="firebase.js"></script>
     <script type="module" src="fetchFruit.js"></script>
     <!-- <script type="module" src="Additems.js"></script> -->
-    
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     
@@ -57,20 +57,17 @@
             text-align: center;
         }
 
-        
-
         .header button i {
             font-size: 18px;
         }
 
-
         .header button {
             display: flex;
             align-items: center;
-            gap: 10px; /* Space between icon and text */
+            gap: 10px;
             background-color: #256427cf;
             padding: 15px 20px;
-            border: 1px solid transparent; /* Add a transparent border initially */
+            border: 1px solid transparent;
             border-radius: 5px;
             color: white;
             font-size: 16px;
@@ -80,9 +77,8 @@
 
         .header button:hover {
             background-color: #1b5e20;
-            border: 1px solid rgba(4, 82, 21, 0.9); /* Now the border remains consistent */
+            border: 1px solid rgba(4, 82, 21, 0.9);
         }
-
 
         .container {
             width: 60vw;
@@ -155,15 +151,21 @@
         }
     </style>
 </head>
+
 <body>
+
     <!-- Fixed Header -->
     <div class="header">
+
         <h3>
             🍎 Fruits
         </h3>
-        <button>
+
+        <!-- UPDATED: Home Button -->
+        <button onclick="window.location.href='Home.html'">
             <i class="fa-solid fa-house"></i> Home
         </button>
+
     </div>
 
     <div class="container">
@@ -171,5 +173,6 @@
             <ul id="fruit-list"></ul>
         </div>
     </div>
+
 </body>
 </html>
