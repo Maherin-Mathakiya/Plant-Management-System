@@ -134,7 +134,8 @@
 
     <script>
 
-        const apiKey = "YOUR_WEATHER_API_KEY";
+        // Existing Weather API Key
+        const apiKey = "5b1f804caf354960ad051139252403";
 
         // UPDATED: HTTPS API URL
         async function fetchWeather(query) {
@@ -244,7 +245,7 @@
             });
         }
 
-        // UPDATED: Single search button event
+        // UPDATED: Search button functionality
         document.getElementById("searchButton")
             .addEventListener("click", () => {
 
@@ -270,7 +271,9 @@
                             `${position.coords.latitude},${position.coords.longitude}`
                         ),
 
-                        error => alert("Failed to get location. Please allow location access.")
+                        error => alert(
+                            "Failed to get location. Please allow location access."
+                        )
                     );
 
                 } else {
