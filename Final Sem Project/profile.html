@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        header {
+            background: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .profile-card {
+            max-width: 400px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #00000015;
+        }
+
+        .profile-image {
+            width: 85px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #388E3C;
+        }
+
+        .details {
+            background: #f0f8f0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            background: #4CAF50;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #388E3C;
+        }
+
+        .logout {
+            background: #d9534f;
+        }
+
+        .logout:hover {
+            background: #c9302c;
+        }
+
+        #message {
+            text-align: center;
+        }
+
+        @media (max-width: 500px) {
+            .profile-card {
+                margin: 30px 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Plant Management System</h1>
+    </header>
+
+    <div class="profile-card">
+
+        <img src="image folder/user.png"
+             class="profile-image"
+             alt="Profile">
+
+        <h2>My Profile</h2>
+
+        <p id="message">Loading profile...</p>
+
+        <div class="details">
+            <strong>Username:</strong>
+            <span id="username">-</span>
+        </div>
+
+        <div class="details">
+            <strong>Contact Number:</strong>
+            <span id="contactNo">-</span>
+        </div>
+
+        <div class="details">
+            <strong>Email:</strong>
+            <span id="email">-</span>
+        </div>
+
+        <button onclick="window.location.href='Home.html'">
+            Back
+        </button>
+
+        <button class="logout" id="logoutBtn">
+            Logout
+        </button>
+
+    </div>
+
+    <script type="module">
+
+        import { auth, db } from "./firebase.js";
+
+        import {
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.5.0/firebase-auth.js";
+
+        import {
+            doc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/11.5.0/firebase-firestore.js";
+
+        // Fetch logged-in user details
+
+        onAuthStateChanged(auth, async (user) => {
+
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            try {
+
+                const userDoc = await getDoc(
+                    doc(db, "users", user.uid)
+                );
+
+                if (userDoc.exists()) {
+
+                    const data = userDoc.data();
+
+                    document.getElementById("username").textContent =
+                        data.username || "-";
+
+                    document.getElementById("contactNo").textContent =
+                        data.contactNo || "-";
+
+                    document.getElementById("email").textContent =
+                        user.email || "-";
+
+                    document.getElementById("message").textContent = "";
+
+                } else {
+
+                    document.getElementById("message").textContent =
+                        "User details not found.";
+
+                }
+
+            } catch (error) {
+
+                document.getElementById("message").textContent =
+                    "Unable to load profile.";
+
+                console.error(error);
+
+            }
+        });
+
+        // Logout functionality
+
+        document.getElementById("logoutBtn")
+            .addEventListener("click", async () => {
+
+                try {
+
+                    await signOut(auth);
+                    window.location.href = "index.html";
+
+                } catch (error) {
+
+                    alert("Logout failed. Please try again.");
+
+                }
+            });
+
+    </script>
+
+</body>
+</html>
