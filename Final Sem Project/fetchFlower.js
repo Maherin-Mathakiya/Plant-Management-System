@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     if (homeButton) {
         homeButton.addEventListener("click", () => {
-            window.location.href = "home.html"; // Change this to your actual home page file
+            window.location.href = "Home.html"; // Change this to your actual home page file
         });
     }
 });
